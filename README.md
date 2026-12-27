@@ -2,7 +2,7 @@
 
 **누구나 스스로 배우고 쓰는 사회정서학습(SEL) 웹앱.** 현직 특수교사가 바이브 코딩으로 만들고, 실제 수업에서 쓰며 고쳐 온 앱입니다.
 
-*A social-emotional learning (SEL) web app for everyone, built and refined in real classrooms by a special education teacher using vibe coding. English summary below.*
+*Mind G.P.S. helps students recognize and manage their emotions. I built it with AI-assisted coding tools and refined it in my special education classroom. [Read the English overview](#english).*
 
 > **이 저장소는 체험판 정리본입니다.** 기본 설정이 체험 모드라 학생 기록을 저장하지 않고 알림도 보내지 않습니다. 실제 학교 운영판의 연결 정보는 들어 있지 않습니다.
 >
@@ -146,27 +146,51 @@ Google for Education AI+Edu Fellowship, GEG 선생님들, 그리고 함께 써 �
 
 ## English
 
-**Mind G.P.S. 3.0** is a social-emotional learning (SEL) web app for everyone, built by Yungyeong Kim, a special education teacher in Korea, Mind G.P.S. 3.0 is a social-emotional learning (SEL) web app developed by Yungyeong Kim, a special education teacher in Korea, using AI-assisted coding and refined through classroom use.
+**Mind G.P.S. 3.0** is a social-emotional learning (SEL) web app that helps students recognize and manage their emotions. I’m Yungyeong Kim, a special education teacher in Korea. I used AI coding tools to build the app, then refined it by watching my students use it in class.
 
-> **This repository is the demo edition.** It runs in demo mode by default: no student records are stored and no alerts are sent. It contains no connection details for the live school deployment.
+[Try the live demo](https://rud0325-tech.github.io/mind-gps/) · For English, select **설정** (Settings) in the bottom left, then **English**.
+
+> **Demo edition.** Activity records stay in browser memory and clear when you refresh the page. The demo sends no teacher alerts. This repository contains no connection details for the school deployment.
 >
 > **Note** This is an educational support tool, not a medical or therapeutic device. If a student is in crisis, follow your school's crisis procedures.
 
-**Why.** Students made progress in class, but it faded over weekends and breaks, and what was always beside them was a phone or tablet. Instead of taking the device away, I put a better option inside it. The solution had to meet three conditions: evidence-based strategies, practice anytime and anywhere, and an experience more engaging than the videos students watched.
+### Why I built it
 
-**What it does.** Students choose a character, check how they feel and how strongly (levels 1–5), do a regulation activity, check their feelings again, and get praise. Four strategies cover communication (I-messages), cognition (reframing, based on REBT), body (relaxation) and senses (calming sounds). Teachers manage classes and student nicknames, assign shared tablets, record observations, and view growth reports.
+My students made progress in class, but they sometimes struggled to use the same strategies after weekends and school breaks. A phone or tablet was often within reach. I wanted students to have an engaging way to practice evidence-based strategies on their own, wherever they were.
 
-**Designed for everyone.** Three display modes (sentences, pictures with words, pictures only) based on CAST UDL 3.0, large text, Korean and English, color-independent cues, keyboard and switch access, user-started audio, and spoken guidance on every screen.
+### How students use it
 
-**Privacy and safety in live operation. The following design applies when the app is connected to a separately configured Firebase project and Apps Script backend. The public demo keeps activity records only in browser memory, clears them on reload, and does not send teacher notification emails. No names or student IDs, only characters and teacher-assigned nicknames. Students use anonymous sign-in; only approved teachers can view records, through Google sign-in, and only for their own classes. A level-5 negative emotion or a help request emails the teacher through an Apps Script server that re-checks the sign-in and the record before sending. Firestore security rules are covered by automated tests, and no secrets are kept in the code.
+Students choose a character, identify a feeling, and rate its intensity from 1 to 5. They try an activity, check how they feel again, and receive encouragement. The four activities help students express their needs using I-messages, reframe a thought using rational emotive behavior therapy (REBT), relax their bodies, or listen to calming sounds.
 
+**Accessibility.** Students can choose sentences, pictures with words, or pictures alone. The design draws on CAST’s Universal Design for Learning Guidelines 3.0 and supports large text, Korean and English, keyboard and switch access, and visual cues that do not rely on color alone. Spoken guidance is available on every screen, and users decide when to play audio.
 
-**I defined the learning flow and feature requirements, then used AI-assisted coding tools to implement them. Through classroom use, I identified difficulties, prioritized improvements, and checked that changes preserved the existing learning flow. 
-How it was built.** Gemini Notebook for an evidence-grounded spec, Google Stitch for the UI, Google AI Studio for the build, a ChatGPT agent for the English version and the data and security structure, and Firebase, Apps Script and Gmail for records and alerts. Version 1.0 (January 2026) became 2.0 during the Google for Education AI+Edu Fellowship (February–May 2026), and 3.0 redesigned data and security after teachers asked how the data is managed.
+### Privacy and safety in the school deployment
 
-**Classroom use. I use Mind G.P.S. in my teaching and refine its features and learning flow based on classroom observations. The project is still being developed through classroom use; these observations do not establish generalizable educational effectiveness.
-**Try it.** [Live demo](https://rud0325-tech.github.io/mind-gps/) in demo mode.
+The school version uses a separately configured Firebase project and Google Apps Script backend. Teachers can manage class rosters and nicknames, assign shared tablets, record observations, and review progress reports.
 
-**Run it.** Requires Node.js 20+. `npm ci`, then `npm run dev` (demo mode at http://localhost:3000). `npm test` runs the unit tests and `npm run build` makes a production build. To run it for real, connect your own Firebase project and Apps Script by following [docs/DATA_SETUP.md](docs/DATA_SETUP.md).
+- Students sign in anonymously without entering account details. The app uses characters and teacher-assigned nicknames in place of real names and student IDs.
+- Approved teachers sign in with Google and can view records only for their own classes.
+- When a student requests help or rates a negative emotion at level 5, Apps Script verifies the sign-in and the activity record before emailing the teacher.
+- Automated tests cover Firestore security rules. Passwords and administrator keys are kept out of the code.
+
+### How I built and refined it
+
+I designed the sequence of activities and defined how each feature should work. I used Gemini Notebook to organize the evidence behind the design, Google Stitch for the interface, and Google AI Studio to build the app. A ChatGPT agent helped with the English version and the design of data storage and access controls. Firebase, Apps Script, and Gmail support records and alerts in the school version.
+
+- **Version 1.0 · January 2026.** I built the first prototype with Google Apps Script and Google Sheets.
+- **Version 2.0 · February–May 2026.** I developed the app further through the Google for Education AI+Edu Fellowship.
+- **Version 3.0.** Teachers asked whether they could use Mind G.P.S. in their own classrooms and how student data would be managed. I redesigned data storage and class-level access controls in response.
+
+**Classroom use.** I observe where students encounter difficulties, prioritize changes, and check that each update preserves the learning flow. These observations guide development. They do not establish the app’s effectiveness across classrooms.
+
+### Run the demo locally
+
+With Node.js 20 or later, run `npm ci` and then `npm run dev`. Open http://localhost:3000 to try the demo.
+
+- `npm test` runs the unit tests.
+- `npm run test:rules` tests the Firestore rules with the Firebase emulator.
+- `npm run build` creates a production build.
+
+To configure your own Firebase project and Apps Script backend, see the [data setup guide](docs/DATA_SETUP.md) and [deployment guide](docs/RELEASE_GUIDE.md).
 
 **Copyright.** This repository is public for viewing only. All rights reserved: the code, documents, images, audio and video may not be copied, modified, distributed or used without written permission. See [LICENSE](LICENSE). Voice files were made with the [Typecast](https://typecast.ai/kr) free plan, and bundled third-party components keep their own licenses (see [NOTICE](NOTICE.md)).
